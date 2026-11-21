@@ -167,7 +167,6 @@ func getHostMemoryMB() float64 {
 }
 
 // ActiveFormulaName identifies the active autoscaling strategy for automated benchmarking.
-// When an AI or developer modifies the formula below, update this name so tests and
 // benchmark graphs are automatically saved to tests/<ActiveFormulaName>/run_<timestamp>/
 const ActiveFormulaName = "balanced_resource_backlog"
 
@@ -175,10 +174,6 @@ const ActiveFormulaName = "balanced_resource_backlog"
 // based on real-time operational telemetry (CPU, Memory, Queue backlog, RPS, and TPS).
 // Modify this function to experiment with different autoscaling strategies without
 // altering the main Orchestrate loop.
-//
-// NOTE FOR AI AGENTS & DEVELOPERS:
-// If you modify this formula, also update ActiveFormulaName above.
-// See tests/README.md for benchmarking instructions.
 func CalculateDesiredContainers(
 	currentWorkers int64,
 	cpuUsage float64,
